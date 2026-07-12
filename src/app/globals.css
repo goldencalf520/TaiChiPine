@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f7f5f0;
+  --ink: #1c1b19;
+  --bamboo: #5a7a6b;
+  --bamboo-light: #7a9a8b;
+  --cinnabar: #a8452f;
+  --cinnabar-hover: #8f3a27;
+  --mist: #e8e4dc;
+  --stone: #6b6860;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-bamboo: var(--bamboo);
+  --color-bamboo-light: var(--bamboo-light);
+  --color-cinnabar: var(--cinnabar);
+  --color-cinnabar-hover: var(--cinnabar-hover);
+  --color-mist: var(--mist);
+  --color-stone: var(--stone);
+  /* Native system font stacks — no web-font download, so cold start stays fast
+     and the build has no network dependency. Chinese readers on macOS/iOS get
+     PingFang/Songti, on Windows YaHei/SimSun. */
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui,
+    sans-serif;
+  --font-serif: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  /* Faint bamboo-green ambience anchored to the corners, fixed so it stays
+     put as the page scrolls. */
+  background-image:
+    radial-gradient(60rem 60rem at 100% 0%, color-mix(in srgb, var(--bamboo) 8%, transparent), transparent 60%),
+    radial-gradient(50rem 50rem at 0% 100%, color-mix(in srgb, var(--bamboo) 6%, transparent), transparent 55%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-breathe {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out forwards;
+}
+
+.prose-content p {
+  margin-bottom: 1.25em;
+}
+
+.prose-content h2 {
+  margin-top: 2.5em;
+  margin-bottom: 0.75em;
+  font-size: 1.5rem;
+}
+
+.prose-content h3 {
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  font-size: 1.25rem;
+}
+
+.prose-content ul {
+  list-style: disc;
+  padding-left: 1.5em;
+  margin-bottom: 1.25em;
+}
+
+.prose-content li {
+  margin-bottom: 0.5em;
+}
