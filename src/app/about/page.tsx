@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { founder } from "@/content/founder";
 import { zeroInjuryPrinciples, threePrinciples } from "@/content/site";
@@ -20,16 +21,31 @@ export default function AboutPage() {
       </header>
 
       <section className="mb-16">
-        <div className="aspect-[16/9] bg-mist/60 rounded-sm flex items-center justify-center mb-8">
-          <span className="text-stone/40 text-sm">创始人影像</span>
+        <div className="grid gap-8 md:grid-cols-[17rem_minmax(0,1fr)] md:items-start md:gap-10">
+          <figure className="w-full max-w-sm md:max-w-none">
+            <div className="relative aspect-[2/3] overflow-hidden rounded-sm border border-mist/60 bg-mist/40">
+              <Image
+                src={founder.photo.src}
+                alt={founder.photo.alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 272px"
+                className="object-cover object-center"
+              />
+            </div>
+            <figcaption className="mt-3 text-xs text-stone/70">
+              {founder.photo.caption}
+            </figcaption>
+          </figure>
+          <div>
+            <h2 className="font-serif text-2xl text-ink mb-2">{founder.name}</h2>
+            <p className="text-sm text-stone mb-6">{founder.title}</p>
+            <p className="text-stone leading-relaxed whitespace-pre-line">
+              {founder.bio}
+            </p>
+          </div>
         </div>
-        <h2 className="font-serif text-2xl text-ink mb-2">{founder.name}</h2>
-        <p className="text-sm text-stone mb-6">{founder.title}</p>
-        <p className="text-stone leading-relaxed whitespace-pre-line">
-          {founder.bio}
-        </p>
 
-        <div className="mt-10 space-y-8">
+        <div className="mt-12 space-y-8">
           {founder.narratives.map((n) => (
             <div key={n.theme}>
               <h3 className="font-serif text-lg text-bamboo mb-2">{n.theme}</h3>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTechnique, techniques } from "@/content/techniques";
 import { SafetyNotice } from "@/components/SafetyNotice";
+import { TechniqueGallery } from "@/components/TechniqueGallery";
 import { Button } from "@/components/Button";
 
 interface Props {
@@ -68,12 +69,18 @@ export default async function TechniquePage({ params }: Props) {
         </section>
 
         <section>
-          <h2>核心动作演示</h2>
-          <div className="aspect-video bg-mist/60 rounded-sm flex items-center justify-center">
-            <p className="text-sm text-stone/60">视频素材待上传</p>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-6">
+            <h2>核心动作演示</h2>
+            <span className="text-xs text-stone/60">
+              {technique.gallery.length} 个动作瞬间 · 课堂实拍
+            </span>
           </div>
-          <p className="text-xs text-stone/60 mt-2">
-            正式版将接入国内 CDN 视频播放
+          <TechniqueGallery
+            shots={technique.gallery}
+            layout={technique.galleryLayout ?? "masonry"}
+          />
+          <p className="text-xs text-stone/60 mt-4">
+            图片为课堂动作示意，完整跟练视频将在对应课程中提供。
           </p>
         </section>
 

@@ -1,6 +1,13 @@
 export const founder = {
   name: "施闰怀",
   title: "创始人 · 主教练",
+  photo: {
+    src: "/images/founder/shi-runhuai.jpg",
+    alt: "施闰怀身穿硕士服、手捧花束的毕业照",
+    caption: "硕士毕业留影",
+    width: 935,
+    height: 1400,
+  },
   narratives: [
     {
       theme: "学院派的正统",

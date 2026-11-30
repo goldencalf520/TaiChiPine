@@ -1,3 +1,11 @@
+export interface TechniqueShot {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
 export interface Technique {
   slug: string;
   name: string;
@@ -11,6 +19,10 @@ export interface Technique {
   commonMistakes: string[];
   contraindications: string[];
   courseSlug?: string;
+  /** 核心动作演示：课堂实拍，第一张为主图。 */
+  gallery: TechniqueShot[];
+  /** 图片排布：默认两栏错落；三张竖构图并排时用 triptych。 */
+  galleryLayout?: "triptych";
 }
 
 export const systemOverview = {
@@ -62,6 +74,36 @@ export const techniques: Technique[] = [
       "严重高血压未控制",
     ],
     courseSlug: "free-7days",
+    gallery: [
+      {
+        src: "/images/system/songshen/01-line.jpg",
+        alt: "课堂实拍：高弓步双臂上举，身体从脚底到指尖拉成一条线",
+        caption: "整体伸展：高弓步双臂上举，从脚底到指尖拉成一条完整的线",
+        width: 1304,
+        height: 810,
+      },
+      {
+        src: "/images/system/songshen/02-side-chain.jpg",
+        alt: "课堂实拍：侧角伸展，侧腰与肋骨打开",
+        caption: "侧链打开：侧角伸展，肋骨与骨盆保持上下对位，不塌腰",
+        width: 1600,
+        height: 957,
+      },
+      {
+        src: "/images/system/songshen/03-balance.jpg",
+        alt: "课堂实拍：战士三，单腿站立、脊柱前伸",
+        caption: "单腿平衡：战士三，骨盆稳定，脊柱向前延伸",
+        width: 1600,
+        height: 948,
+      },
+      {
+        src: "/images/system/songshen/04-teaching.jpg",
+        alt: "课堂实拍：老师在教室内示范低弓步",
+        caption: "课堂示范：低弓步，先把重心落稳，再谈动作幅度",
+        width: 719,
+        height: 1027,
+      },
+    ],
   },
   {
     slug: "huogu",
@@ -87,6 +129,43 @@ export const techniques: Technique[] = [
       "严重骨质疏松",
     ],
     courseSlug: "huogu-joint",
+    gallery: [
+      {
+        src: "/images/system/huogu/01-hip.jpg",
+        alt: "课堂实拍：侧弓步开髋，墙面挂有人体肌肉示意图",
+        caption: "开髋：侧弓步，膝盖对准脚尖，髋部缓慢下沉",
+        width: 1600,
+        height: 1200,
+      },
+      {
+        src: "/images/system/huogu/02-shoulder.jpg",
+        alt: "课堂实拍：侧向伸展，肩颈与侧腰打开",
+        caption: "松肩：侧向伸展，肩颈与侧腰一起松开",
+        width: 1600,
+        height: 1117,
+      },
+      {
+        src: "/images/system/huogu/05-open-hip.jpg",
+        alt: "课堂实拍：宽步站立，两侧髋关节外展",
+        caption: "髋外展：宽步站立，两侧髋关节同时外展",
+        width: 1600,
+        height: 984,
+      },
+      {
+        src: "/images/system/huogu/03-knee-ankle.jpg",
+        alt: "课堂实拍：弓步推掌，膝踝保持同一方向",
+        caption: "膝踝同向：弓步推掌，脚掌踩实，膝盖与脚尖同向",
+        width: 830,
+        height: 1107,
+      },
+      {
+        src: "/images/system/huogu/04-lunge.jpg",
+        alt: "课堂实拍：一组学员同时练习弓步",
+        caption: "课堂全景：一组人同练，幅度不同，节奏一致",
+        width: 1144,
+        height: 471,
+      },
+    ],
   },
   {
     slug: "yijinjing",
@@ -112,6 +191,36 @@ export const techniques: Technique[] = [
       "孕期（部分动作需调整）",
     ],
     courseSlug: "yijinjing-fascia",
+    gallery: [
+      {
+        src: "/images/system/yijinjing/01-back-line.jpg",
+        alt: "课堂实拍：单腿下犬式，拉伸整条身体后链",
+        caption: "后链：单腿下犬，脚跟向后蹬，脊柱向前延",
+        width: 1600,
+        height: 746,
+      },
+      {
+        src: "/images/system/yijinjing/02-extension.jpg",
+        alt: "课堂实拍：俯卧抬腿，背部伸展",
+        caption: "俯卧后伸：双腿抬起，骨盆保持稳定",
+        width: 1600,
+        height: 839,
+      },
+      {
+        src: "/images/system/yijinjing/03-spiral.jpg",
+        alt: "课堂实拍：宽步旋拧，脚尖外展",
+        caption: "螺旋链：宽步旋拧，脚尖外展，力沿螺旋链上行",
+        width: 1600,
+        height: 939,
+      },
+      {
+        src: "/images/system/yijinjing/04-front-line.jpg",
+        alt: "课堂实拍：弓步开髋，伸展髋前侧",
+        caption: "前链：弓步开髋，伸展髋前侧，骨盆保持中立",
+        width: 1278,
+        height: 684,
+      },
+    ],
   },
   {
     slug: "baduanjin",
@@ -137,6 +246,36 @@ export const techniques: Technique[] = [
       "极度虚弱需从更基础的练习开始",
     ],
     courseSlug: "baduanjin-organ",
+    gallery: [
+      {
+        src: "/images/system/baduanjin/01-lift.jpg",
+        alt: "课堂实拍：双臂上举，肩胛下沉",
+        caption: "双手托天：双臂上举，肩胛下沉，掌根向上托",
+        width: 1280,
+        height: 720,
+      },
+      {
+        src: "/images/system/baduanjin/02-bow.jpg",
+        alt: "课堂实拍：宽步开弓，两臂对拉",
+        caption: "左右开弓：宽步开弓，两臂对拉，胸廓打开",
+        width: 1600,
+        height: 997,
+      },
+      {
+        src: "/images/system/baduanjin/03-palm.jpg",
+        alt: "课堂实拍：双掌前推，掌根发力",
+        caption: "推掌：掌根发力，肘不锁死",
+        width: 828,
+        height: 603,
+      },
+      {
+        src: "/images/system/baduanjin/04-wide.jpg",
+        alt: "课堂实拍：马步展臂，重心下沉",
+        caption: "马步展臂：重心下沉，两侧对称",
+        width: 1600,
+        height: 866,
+      },
+    ],
   },
   {
     slug: "taiji",
@@ -162,6 +301,37 @@ export const techniques: Technique[] = [
       "急性期不宜练习",
     ],
     courseSlug: "wudang-taiji",
+    galleryLayout: "triptych",
+    gallery: [
+      {
+        src: "/images/system/taiji/03-low.jpg",
+        alt: "户外实拍：白色练功服在木栈道上走低架",
+        caption: "低架行功：重心落在两脚之间，膝盖不超过脚尖",
+        width: 1600,
+        height: 1067,
+      },
+      {
+        src: "/images/system/taiji/01-push.jpg",
+        alt: "户外实拍：单腿支撑展扇，扇随身走",
+        caption: "太极扇：单腿支撑，扇随身走，肩不耸",
+        width: 1200,
+        height: 1600,
+      },
+      {
+        src: "/images/system/taiji/02-stance.jpg",
+        alt: "户外实拍：木板路上行功，步幅舒缓",
+        caption: "走架：木板路上行功，步幅随呼吸收放",
+        width: 1205,
+        height: 1600,
+      },
+      {
+        src: "/images/system/taiji/04-class.jpg",
+        alt: "课堂实拍：白衣学员在教室内练习推掌",
+        caption: "课堂推掌：肩不耸、肘不僵，力从脚起",
+        width: 1080,
+        height: 1415,
+      },
+    ],
   },
   {
     slug: "baguazhang",
@@ -187,6 +357,36 @@ export const techniques: Technique[] = [
       "需要较大练习空间，居家需谨慎",
     ],
     courseSlug: "baguazhang-flow",
+    gallery: [
+      {
+        src: "/images/system/baguazhang/01-turn.jpg",
+        alt: "课堂实拍：背对镜头，两臂平展的走转起势",
+        caption: "走转起势：两臂平展，背对镜头，重心先落稳",
+        width: 1600,
+        height: 1005,
+      },
+      {
+        src: "/images/system/baguazhang/02-palm.jpg",
+        alt: "课堂实拍：两人并排展臂，掌根微撑",
+        caption: "掌法：双人同练，两臂平展，掌根微撑",
+        width: 1332,
+        height: 864,
+      },
+      {
+        src: "/images/system/baguazhang/03-step.jpg",
+        alt: "课堂实拍：低重心弓步，双臂展开",
+        caption: "低架换势：重心下沉，双掌外展",
+        width: 1394,
+        height: 864,
+      },
+      {
+        src: "/images/system/baguazhang/04-flow.jpg",
+        alt: "课堂实拍：一组学员在教室内同时练弓步",
+        caption: "队列同练：步幅一致，间距均匀",
+        width: 1600,
+        height: 730,
+      },
+    ],
   },
   {
     slug: "pranayama",
@@ -210,6 +410,36 @@ export const techniques: Technique[] = [
       "严重呼吸系统疾病",
       "癫痫史（某些调息法需避免）",
       "饭后一小时内不宜深度调息",
+    ],
+    gallery: [
+      {
+        src: "/images/system/pranayama/03-tree.jpg",
+        alt: "课堂实拍：学员在树式中练习单腿平衡",
+        caption: "树式：单腿站立，呼吸稳住平衡，不屏气",
+        width: 1440,
+        height: 1080,
+      },
+      {
+        src: "/images/system/pranayama/01-seated.jpg",
+        alt: "课堂实拍：课前盘坐静息，脊柱立直",
+        caption: "课前静坐：脊柱立直，呼吸自然，不刻意拉长",
+        width: 1080,
+        height: 1440,
+      },
+      {
+        src: "/images/system/pranayama/02-rest.jpg",
+        alt: "课堂实拍：练后仰卧休息",
+        caption: "练后仰卧：让呼吸自己慢下来",
+        width: 1600,
+        height: 717,
+      },
+      {
+        src: "/images/system/pranayama/04-flow.jpg",
+        alt: "课堂实拍：大班流动练习，呼吸带领动作",
+        caption: "流动：呼吸带领动作，动作不抢呼吸",
+        width: 1195,
+        height: 640,
+      },
     ],
   },
 ];

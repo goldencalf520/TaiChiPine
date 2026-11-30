@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { founder } from "@/content/founder";
 import { zeroInjuryPrinciples } from "@/content/site";
@@ -8,8 +9,14 @@ export function FounderSection() {
       <div className="mx-auto max-w-5xl px-6">
         <div className="grid md:grid-cols-2 gap-16 items-start">
           <div>
-            <div className="aspect-[3/4] bg-mist/60 rounded-sm flex items-center justify-center mb-6">
-              <span className="text-stone/40 text-sm">创始人影像</span>
+            <div className="relative aspect-[2/3] overflow-hidden rounded-sm border border-mist/60 bg-mist/40 mb-6">
+              <Image
+                src={founder.photo.src}
+                alt={founder.photo.alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 440px"
+                className="object-cover object-center"
+              />
             </div>
             <h2 className="font-serif text-2xl text-ink">{founder.name}</h2>
             <p className="text-sm text-stone mt-1">{founder.title}</p>
